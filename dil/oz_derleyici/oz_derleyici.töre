@@ -1,0 +1,1498 @@
+töre 2
+# tore v0.2 öz-derleyicisi (tam UTF-8 Türkçe + daralt/genişlet/tart/eşik/uzlaş/seç)
+işlev ç_yaz(b: sayı) -> sayı
+2 bellek_oku -> çk
+(çk 65535 büyük) ise
+1 h_koy çağır
+0 dön
+bitir
+çk b harf_yaz
+2 (çk 1 ekle) bellek_yaz
+0 dön
+bitir
+işlev p(x: sayı) -> sayı
+(x 0 eş) ise
+0 dön
+bitir
+(x 127 bit_ve) -> b0
+((x 7 sağa_kay) 127 bit_ve) -> b1
+((x 14 sağa_kay) 127 bit_ve) -> b2
+((x 21 sağa_kay) 127 bit_ve) -> b3
+(b0 0 büyük) ise
+b0 ç_yaz çağır
+bitir
+(b1 0 büyük) ise
+b1 ç_yaz çağır
+bitir
+(b2 0 büyük) ise
+b2 ç_yaz çağır
+bitir
+(b3 0 büyük) ise
+b3 ç_yaz çağır
+bitir
+0 dön
+bitir
+işlev ç(w0: sayı, w1: sayı, w2: sayı, w3: sayı) -> sayı
+w0 p çağır
+w1 p çağır
+w2 p çağır
+w3 p çağır
+0 dön
+bitir
+işlev s_y(n: sayı) -> sayı
+n -> x
+(x 0 eş) ise
+48 ç_yaz çağır
+0 dön
+bitir
+(x 0 küçük) ise
+45 ç_yaz çağır
+(x işaret_çevir) -> x
+bitir
+0 -> adet
+24 -> sn
+sn yinele
+(x 0 büyük) ise
+(1900 adet ekle) ((x 10 kalan) 48 ekle) bellek_yaz
+(adet 1 ekle) -> adet
+(x 10 böl) -> x
+yoksa
+0 -> sn
+bitir
+bitir
+adet -> ts
+ts yinele
+(adet 1 eksilt) -> adet
+(1900 adet ekle) bellek_oku ç_yaz çağır
+bitir
+0 dön
+bitir
+işlev baş_yay() -> sayı
+209433763 213465836 201242530 218872434 ç çağır
+1314 p çağır
+0 dön
+bitir
+işlev ana_yay() -> sayı
+200714122 200304449 172481 0 ç çağır
+0 dön
+bitir
+işlev o_y(k: sayı) -> sayı
+79 ç_yaz çağır
+(k 10 küçük) ise
+(k 48 ekle) ç_yaz çağır
+yoksa
+(k 55 ekle) ç_yaz çağır
+bitir
+10 ç_yaz çağır
+0 dön
+bitir
+işlev k_y(k: sayı) -> sayı
+(k 30 eş) ise
+21764555 p çağır
+0 dön
+bitir
+(k 31 eş) ise
+21780939 p çağır
+0 dön
+bitir
+(k 40 eş) ise
+85074783 p çağır
+0 dön
+bitir
+(k 42 eş) ise
+85239903 p çağır
+0 dön
+bitir
+(k 43 eş) ise
+21813835 p çağır
+0 dön
+bitir
+(k 44 eş) ise
+21830219 p çağır
+0 dön
+bitir
+(k 45 eş) ise
+85141599 p çağır
+0 dön
+bitir
+(k 47 eş) ise
+1339 p çağır
+0 dön
+bitir
+(k 48 eş) ise
+1321 p çağır
+0 dön
+bitir
+(k 49 eş) ise
+85240671 p çağır
+0 dön
+bitir
+(k 50 eş) ise
+1321 p çağır
+0 dön
+bitir
+(k 51 eş) ise
+5200 p çağır
+0 dön
+bitir
+(k 52 eş) ise
+41 p çağır
+0 dön
+bitir
+(k 53 eş) ise
+21813963 p çağır
+0 dön
+bitir
+(k 54 eş) ise
+21830347 p çağır
+0 dön
+bitir
+(k 55 eş) ise
+1405 p çağır
+0 dön
+bitir
+(k 56 eş) ise
+85206623 p çağır
+0 dön
+bitir
+(k 59 eş) ise
+85091295 p çağır
+0 dön
+bitir
+(k 60 eş) ise
+1506089 p çağır
+0 dön
+bitir
+(k 61 eş) ise
+7901 p çağır
+0 dön
+bitir
+(k 62 eş) ise
+21797707 p çağır
+0 dön
+bitir
+(k 63 eş) ise
+21814091 p çağır
+0 dön
+bitir
+(k 64 eş) ise
+85241183 p çağır
+0 dön
+bitir
+(k 66 eş) ise
+1403 p çağır
+0 dön
+bitir
+(k 67 eş) ise
+84962143 p çağır
+0 dön
+bitir
+(k 69 eş) ise
+84992863 p çağır
+0 dön
+bitir
+(k 71 eş) ise
+84960095 p çağır
+0 dön
+bitir
+(k 72 eş) ise
+21797835 p çağır
+0 dön
+bitir
+(k 73 eş) ise
+21814219 p çağır
+0 dön
+bitir
+(k 74 eş) ise
+1349 p çağır
+0 dön
+bitir
+(k 75 eş) ise
+1350 p çağır
+0 dön
+bitir
+(k 76 eş) ise
+137882959 158851278 22046785 0 ç çağır
+0 dön
+bitir
+(k 77 eş) ise
+21879755 p çağır
+0 dön
+bitir
+(k 81 eş) ise
+10 p çağır
+0 dön
+bitir
+(k 83 eş) ise
+85322591 p çağır
+0 dön
+bitir
+0 dön
+bitir
+işlev h_koy(kod: sayı) -> sayı
+(3 bellek_oku 0 eş) ise
+3 kod bellek_yaz
+bitir
+kod dön
+bitir
+işlev et_bir(a: sayı, b: sayı) -> sayı
+((a 1 eş) (b 1 eş) veya) ise
+1 dön
+bitir
+((a 2 eş) (b 2 eş) veya) ise
+2 dön
+bitir
+((a 3 eş) (b 3 eş) veya) ise
+3 dön
+bitir
+0 dön
+bitir
+işlev ad_ö(bas: sayı, uz: sayı) -> sayı
+5381 -> ö
+0 -> s
+uz -> sn
+sn yinele
+(((ö 33 çarp) (((bas s ekle) harf_oku) onayla) ekle) 1073741823 bit_ve) -> ö
+(s 1 ekle) -> s
+bitir
+ö dön
+bitir
+işlev ad_e(b1: sayı, u1: sayı, b2: sayı, u2: sayı) -> sayı
+((u1 u2 eş) değil) ise
+0 dön
+bitir
+0 -> s
+u1 -> sn
+sn yinele
+(((((b1 s ekle) harf_oku) onayla) (((b2 s ekle) harf_oku) onayla) eş) değil) ise
+0 dön
+bitir
+(s 1 ekle) -> s
+bitir
+1 dön
+bitir
+işlev tür_t(bas: sayı, uz: sayı) -> sayı
+(bas uz ad_ö çağır) -> ö
+uz -> u
+((ö 274157447 eş)(u 5 eş)ve) ise
+0 dön
+bitir
+((ö 1017083935 eş)(u 4 eş)ve) ise
+1 dön
+bitir
+((ö 1017086203 eş)(u 4 eş)ve) ise
+2 dön
+bitir
+((ö 1016483698 eş)(u 4 eş)ve) ise
+3 dön
+bitir
+((ö 737604189 eş)(u 7 eş)ve) ise
+3 dön
+bitir
+-1 dön
+bitir
+işlev kom_t(bas: sayı, uz: sayı) -> sayı
+(bas uz ad_ö çağır) -> ö
+uz -> u
+((ö 1016481606 eş)(u 4 eş)ve) ise
+1 dön
+bitir
+((ö 994649809 eş)(u 6 eş)ve) ise
+2 dön
+bitir
+((ö 371517810 eş)(u 5 eş)ve) ise
+3 dön
+bitir
+((ö 1016472076 eş)(u 4 eş)ve) ise
+4 dön
+bitir
+((ö 264652588 eş)(u 5 eş)ve) ise
+5 dön
+bitir
+((ö 277554845 eş)(u 14 eş)ve) ise
+6 dön
+bitir
+((ö 193493646 eş)(u 3 eş)ve) ise
+7 dön
+bitir
+((ö 579138819 eş)(u 8 eş)ve) ise
+8 dön
+bitir
+((ö 267944105 eş)(u 7 eş)ve) ise
+9 dön
+bitir
+((ö 5863904 eş)(u 2 eş)ve) ise
+10 dön
+bitir
+((ö 1017086426 eş)(u 4 eş)ve) ise
+11 dön
+bitir
+((ö 951368486 eş)(u 6 eş)ve) ise
+12 dön
+bitir
+((ö 874897150 eş)(u 6 eş)ve) ise
+13 dön
+bitir
+((ö 354002552 eş)(u 8 eş)ve) ise
+14 dön
+bitir
+((ö 353422983 eş)(u 8 eş)ve) ise
+15 dön
+bitir
+((ö 353930465 eş)(u 8 eş)ve) ise
+16 dön
+bitir
+((ö 12884920 eş)(u 8 eş)ve) ise
+17 dön
+bitir
+((ö 880864289 eş)(u 9 eş)ve) ise
+18 dön
+bitir
+((ö 887966471 eş)(u 7 eş)ve) ise
+19 dön
+bitir
+((ö 315190217 eş)(u 6 eş)ve) ise
+20 dön
+bitir
+((ö 275215854 eş)(u 7 eş)ve) ise
+21 dön
+bitir
+((ö 1016483698 eş)(u 4 eş)ve) ise
+22 dön
+bitir
+((ö 260618114 eş)(u 10 eş)ve) ise
+23 dön
+bitir
+((ö 260628679 eş)(u 10 eş)ve) ise
+24 dön
+bitir
+((ö 848995348 eş)(u 8 eş)ve) ise
+25 dön
+bitir
+((ö 849005913 eş)(u 8 eş)ve) ise
+26 dön
+bitir
+((ö 121311357 eş)(u 7 eş)ve) ise
+27 dön
+bitir
+((ö 306891525 eş)(u 7 eş)ve) ise
+28 dön
+bitir
+((ö 219416256 eş)(u 9 eş)ve) ise
+29 dön
+bitir
+((ö 797994215 eş)(u 10 eş)ve) ise
+30 dön
+bitir
+((ö 257998928 eş)(u 5 eş)ve) ise
+31 dön
+bitir
+((ö 193495238 eş)(u 3 eş)ve) ise
+32 dön
+bitir
+((ö 281758092 eş)(u 5 eş)ve) ise
+33 dön
+bitir
+((ö 701059947 eş)(u 6 eş)ve) ise
+34 dön
+bitir
+((ö 254275775 eş)(u 5 eş)ve) ise
+35 dön
+bitir
+((ö 260203028 eş)(u 5 eş)ve) ise
+36 dön
+bitir
+((ö 185766713 eş)(u 6 eş)ve) ise
+37 dön
+bitir
+((ö 428852314 eş)(u 8 eş)ve) ise
+38 dön
+bitir
+((ö 1016543952 eş)(u 4 eş)ve) ise
+39 dön
+bitir
+((ö 278928841 eş)(u 5 eş)ve) ise
+40 dön
+bitir
+((ö 943610557 eş)(u 6 eş)ve) ise
+41 dön
+bitir
+((ö 484485169 eş)(u 9 eş)ve) ise
+42 dön
+bitir
+((ö 1017009984 eş)(u 4 eş)ve) ise
+43 dön
+bitir
+((ö 261186562 eş)(u 5 eş)ve) ise
+44 dön
+bitir
+((ö 564605797 eş)(u 6 eş)ve) ise
+45 dön
+bitir
+((ö 1016981127 eş)(u 4 eş)ve) ise
+46 dön
+bitir
+0 dön
+bitir
+işlev d_b(bas: sayı, uz: sayı) -> sayı
+(bas uz ad_ö çağır) -> ö
+7 bellek_oku -> adet
+0 -> s
+adet -> sn
+sn yinele
+(500 (s 5 çarp) ekle) -> yv
+(yv bellek_oku ö eş) ise
+((bas uz ((yv 1 ekle) bellek_oku) ((yv 2 ekle) bellek_oku) ad_e çağır) 1 eş) ise
+s dön
+bitir
+bitir
+(s 1 ekle) -> s
+bitir
+-1 dön
+bitir
+işlev d_a(bas: sayı, uz: sayı) -> sayı
+(bas uz d_b çağır) -> sr
+((sr 0 küçük) değil) ise
+sr dön
+bitir
+7 bellek_oku -> adet
+(adet 31 büyük) ise
+1 h_koy çağır
+0 dön
+bitir
+(500 (adet 5 çarp) ekle) -> yv
+yv (bas uz ad_ö çağır) bellek_yaz
+(yv 1 ekle) bas bellek_yaz
+(yv 2 ekle) uz bellek_yaz
+(yv 3 ekle) 0 bellek_yaz
+(yv 4 ekle) 0 bellek_yaz
+7 (adet 1 ekle) bellek_yaz
+adet dön
+bitir
+işlev i_b(bas: sayı, uz: sayı) -> sayı
+(bas uz ad_ö çağır) -> ö
+8 bellek_oku -> adet
+0 -> s
+adet -> sn
+sn yinele
+(2800 (s 16 çarp) ekle) -> yv
+(yv bellek_oku ö eş) ise
+((bas uz ((yv 1 ekle) bellek_oku) ((yv 2 ekle) bellek_oku) ad_e çağır) 1 eş) ise
+s dön
+bitir
+bitir
+(s 1 ekle) -> s
+bitir
+-1 dön
+bitir
+işlev tt(s: sayı) -> sayı
+(100 (s 4 çarp) ekle) bellek_oku dön
+bitir
+işlev tb(s: sayı) -> sayı
+(101 (s 4 çarp) ekle) bellek_oku dön
+bitir
+işlev tu(s: sayı) -> sayı
+(102 (s 4 çarp) ekle) bellek_oku dön
+bitir
+işlev tv(s: sayı) -> sayı
+(103 (s 4 çarp) ekle) bellek_oku dön
+bitir
+işlev y_it(et: sayı, tür: sayı, ek: sayı) -> sayı
+9 bellek_oku -> üst
+(üst 31 büyük) ise
+1 h_koy çağır
+0 dön
+bitir
+(400 (üst 3 çarp) ekle) -> yv
+yv et bellek_yaz
+(yv 1 ekle) tür bellek_yaz
+(yv 2 ekle) ek bellek_yaz
+9 (üst 1 ekle) bellek_yaz
+0 dön
+bitir
+işlev y_al() -> sayı
+9 bellek_oku -> üst
+(üst 1 küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+(üst 1 eksilt) -> yn
+9 yn bellek_yaz
+(400 (yn 3 çarp) ekle) bellek_oku dön
+bitir
+işlev y_t() -> sayı
+9 bellek_oku -> üst
+(üst 1 küçük) ise
+-1 dön
+bitir
+(401 ((üst 1 eksilt) 3 çarp) ekle) bellek_oku dön
+bitir
+işlev y_e() -> sayı
+9 bellek_oku -> üst
+(üst 1 küçük) ise
+-1 dön
+bitir
+(402 ((üst 1 eksilt) 3 çarp) ekle) bellek_oku dön
+bitir
+işlev t_ek(tip: sayı, bas: sayı, uz: sayı, val: sayı) -> sayı
+11 bellek_oku -> n
+(n 63 büyük) ise
+1 h_koy çağır
+0 dön
+bitir
+(100 (n 4 çarp) ekle) -> yv
+yv tip bellek_yaz
+(yv 1 ekle) bas bellek_yaz
+(yv 2 ekle) uz bellek_yaz
+(yv 3 ekle) val bellek_yaz
+11 (n 1 ekle) bellek_yaz
+0 dön
+bitir
+işlev say_d(bas: sayı, uz: sayı) -> sayı
+0 -> s
+0 -> ek
+(uz 1 küçük) ise
+0 dön
+bitir
+(bas harf_oku) onayla -> ilk
+(ilk 45 eş) ise
+1 -> ek
+1 -> s
+yoksa
+(ilk 43 eş) ise
+1 -> s
+bitir
+bitir
+(s uz eş) ise
+0 dön
+bitir
+0 -> değ
+(uz s eksilt) -> sn
+sn yinele
+((bas s ekle) harf_oku) onayla -> ch
+((ch 48 küçük) (ch 57 büyük) veya) ise
+0 dön
+bitir
+((değ 10 çarp) (ch 48 eksilt) ekle) -> değ
+(s 1 ekle) -> s
+bitir
+(ek 1 eş) ise
+(değ işaret_çevir) -> değ
+bitir
+18 değ bellek_yaz
+1 dön
+bitir
+işlev tek_o(pk: sayı, boy: sayı) -> sayı
+(pk harf_oku) onayla -> ch
+(ch 10 eş) ise
+1 (pk 1 ekle) bellek_yaz
+-1 dön
+bitir
+(((ch 32 eş) (ch 9 eş) veya) (ch 13 eş) veya) ise
+(pk 1 ekle) dön
+bitir
+(ch 35 eş) ise
+28672 -> sn
+sn yinele
+((pk boy küçük) değil) ise
+0 -> sn
+yoksa
+(((pk harf_oku) onayla) 10 eş) ise
+(pk 1 ekle) -> pk
+0 -> sn
+yoksa
+(pk 1 ekle) -> pk
+bitir
+bitir
+bitir
+1 pk bellek_yaz
+-1 dön
+bitir
+(ch 40 eş) ise
+4 pk 1 0 t_ek çağır
+(pk 1 ekle) dön
+bitir
+(ch 41 eş) ise
+5 pk 1 0 t_ek çağır
+(pk 1 ekle) dön
+bitir
+(ch 58 eş) ise
+6 pk 1 0 t_ek çağır
+(pk 1 ekle) dön
+bitir
+(ch 44 eş) ise
+7 pk 1 0 t_ek çağır
+(pk 1 ekle) dön
+bitir
+((ch 45 eş) ((pk 1 ekle) boy küçük) ve) ise
+((((pk 1 ekle) harf_oku) onayla) 62 eş) ise
+3 pk 2 0 t_ek çağır
+(pk 2 ekle) dön
+bitir
+bitir
+pk -> baş
+1024 -> sn
+sn yinele
+((pk boy küçük) değil) ise
+0 -> sn
+yoksa
+(pk harf_oku) onayla -> ch
+(ch 41 küçük) ise
+(((ch 32 eş) (ch 10 eş) veya) ((ch 9 eş) (ch 13 eş) veya) veya) ise
+0 -> sn
+yoksa
+((ch 40 eş) (ch 35 eş) veya) ise
+0 -> sn
+yoksa
+(pk 1 ekle) -> pk
+bitir
+bitir
+yoksa
+(((ch 41 eş) (ch 58 eş) veya) (ch 44 eş) veya) ise
+0 -> sn
+yoksa
+(pk 1 ekle) -> pk
+bitir
+bitir
+bitir
+bitir
+(pk baş eksilt) -> uz
+((baş uz say_d çağır) 1 eş) ise
+2 baş uz (18 bellek_oku) t_ek çağır
+yoksa
+1 baş uz 0 t_ek çağır
+bitir
+pk dön
+bitir
+işlev sat_t() -> sayı
+0 bellek_oku -> boy
+1 bellek_oku -> pk
+11 0 bellek_yaz
+((pk boy küçük) değil) ise
+-1 dön
+bitir
+1024 -> sn
+sn yinele
+((pk boy küçük) değil) ise
+1 pk bellek_yaz
+0 -> sn
+yoksa
+(pk boy tek_o çağır) -> s2
+(s2 0 küçük) ise
+0 -> sn
+yoksa
+s2 -> pk
+bitir
+bitir
+bitir
+11 bellek_oku dön
+bitir
+işlev dal_k(tür: sayı) -> sayı
+10 bellek_oku -> dp
+(dp 11 büyük) ise
+1 h_koy çağır
+0 dön
+bitir
+(3840 (dp 4 çarp) ekle) -> dy
+dy tür bellek_yaz
+(dy 1 ekle) 0 bellek_yaz
+(1200 (dp 64 çarp) ekle) -> tb0
+0 -> s
+32 -> sn
+sn yinele
+(tb0 s ekle) ((503 (s 5 çarp) ekle) bellek_oku) bellek_yaz
+(tb0 (32 s ekle) ekle) ((504 (s 5 çarp) ekle) bellek_oku) bellek_yaz
+(s 1 ekle) -> s
+bitir
+10 (dp 1 ekle) bellek_yaz
+0 dön
+bitir
+işlev dal_y() -> sayı
+10 bellek_oku -> dp
+(dp 1 küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+(dp 1 eksilt) -> üst
+(3840 (üst 4 çarp) ekle) -> dy
+(dy 1 ekle) 1 bellek_yaz
+(1200 (üst 64 çarp) ekle) -> ön
+(2000 (üst 64 çarp) ekle) -> doğ
+0 -> s
+32 -> sn
+sn yinele
+(503 (s 5 çarp) ekle) -> ve0
+(504 (s 5 çarp) ekle) -> vs0
+(doğ s ekle) (ve0 bellek_oku) bellek_yaz
+(doğ (32 s ekle) ekle) (vs0 bellek_oku) bellek_yaz
+ve0 ((ön s ekle) bellek_oku) bellek_yaz
+vs0 ((ön (32 s ekle) ekle) bellek_oku) bellek_yaz
+(s 1 ekle) -> s
+bitir
+0 dön
+bitir
+işlev dal_p() -> sayı
+10 bellek_oku -> dp
+(dp 1 küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+(dp 1 eksilt) -> üst
+10 üst bellek_yaz
+(3840 (üst 4 çarp) ekle) -> dy
+((dy 1 ekle) bellek_oku) -> yv
+(yv 1 eş) ise
+(2000 (üst 64 çarp) ekle) -> rf
+yoksa
+(1200 (üst 64 çarp) ekle) -> rf
+bitir
+0 -> s
+32 -> sn
+sn yinele
+(503 (s 5 çarp) ekle) -> ve0
+(504 (s 5 çarp) ekle) -> vs0
+((ve0 bellek_oku) ((rf s ekle) bellek_oku) et_bir çağır) -> br
+ve0 br bellek_yaz
+vs0 ((vs0 bellek_oku) ((rf (32 s ekle) ekle) bellek_oku) bit_veya) bellek_yaz
+(s 1 ekle) -> s
+bitir
+0 dön
+bitir
+işlev sır_s() -> sayı
+7 bellek_oku -> adet
+0 -> s
+adet -> sn
+sn yinele
+((504 (s 5 çarp) ekle) bellek_oku 1 eş) ise
+64 k_y çağır
+s s_y çağır
+48 k_y çağır
+bitir
+(s 1 ekle) -> s
+bitir
+0 dön
+bitir
+işlev ik_y(kid: sayı) -> sayı
+y_al çağır -> eb
+y_al çağır -> ea
+(ea eb et_bir çağır) -> er
+er 0 0 y_it çağır
+kid o_y çağır
+((kid 6 küçük) (kid 17 eş) veya) ise
+((5 bellek_oku) 0 küçük) ise
+74 k_y çağır
+yoksa
+75 k_y çağır
+bitir
+bitir
+0 dön
+bitir
+işlev ça_y(em: sayı) -> sayı
+(y_t çağır) -> ut
+((ut 2 eş) değil) ise
+1 h_koy çağır
+0 dön
+bitir
+y_e çağır -> fi
+y_al çağır
+(2800 (fi 16 çarp) ekle) -> fy
+(fy 3 ekle) bellek_oku -> pa
+(fy 4 ekle) bellek_oku -> re
+(9 bellek_oku pa küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+pa -> ai
+pa -> sn
+sn yinele
+(ai 1 eksilt) -> ai
+y_al çağır -> ae
+(fy (5 ai ekle) ekle) bellek_oku -> be
+((ae 1 eş) ((be 1 eş) değil) ve) ise
+3 h_koy çağır
+0 dön
+bitir
+((ae 2 eş) (be 3 eş) ve) ise
+4 h_koy çağır
+0 dön
+bitir
+bitir
+66 k_y çağır
+pa -> ai
+pa -> s2
+s2 yinele
+(ai 1 eksilt) -> ai
+67 k_y çağır
+ai s_y çağır
+48 k_y çağır
+bitir
+69 k_y çağır
+fi s_y çağır
+52 k_y çağır
+0 -> s
+pa -> s3
+s3 yinele
+71 k_y çağır
+s s_y çağır
+52 k_y çağır
+(s 1 ekle) -> s
+bitir
+72 k_y çağır
+((5 bellek_oku) 0 küçük) ise
+74 k_y çağır
+yoksa
+75 k_y çağır
+bitir
+(em 1 eş) ise
+73 k_y çağır
+yoksa
+re 0 0 y_it çağır
+bitir
+0 dön
+bitir
+işlev if_k(kid: sayı) -> sayı
+(kid 38 eş) ise
+0 ça_y çağır
+0 dön
+bitir
+(kid 6 eş) ise
+6 o_y çağır
+0 dön
+bitir
+(kid 12 eş) ise
+12 o_y çağır
+0 dön
+bitir
+(kid 16 eş) ise
+16 o_y çağır
+0 dön
+bitir
+(kid 19 eş) ise
+y_al çağır
+19 o_y çağır
+0 0 0 y_it çağır
+0 dön
+bitir
+(kid 20 eş) ise
+y_al çağır -> oe
+(oe 1 eş) ise
+1 0 0 y_it çağır
+yoksa
+3 0 0 y_it çağır
+bitir
+0 dön
+bitir
+(kid 23 eş) ise
+y_al çağır
+20 o_y çağır
+0 0 0 y_it çağır
+0 dön
+bitir
+(kid 25 eş) ise
+y_al çağır
+22 o_y çağır
+(13 bellek_oku 1 eş) ise
+1 0 0 y_it çağır
+yoksa
+0 0 0 y_it çağır
+bitir
+0 dön
+bitir
+(kid 27 eş) ise
+24 o_y çağır
+0 0 0 y_it çağır
+0 dön
+bitir
+(kid 28 eş) ise
+y_al çağır
+y_al çağır
+25 o_y çağır
+0 0 0 y_it çağır
+0 dön
+bitir
+(kid 29 eş) ise
+26 o_y çağır
+0 0 0 y_it çağır
+0 dön
+bitir
+(kid 41 eş) ise
+30 ik_y çağır
+0 dön
+bitir
+(kid 42 eş) ise
+31 ik_y çağır
+0 dön
+bitir
+(kid 43 eş) ise
+32 ik_y çağır
+0 dön
+bitir
+(kid 44 eş) ise
+33 ik_y çağır
+0 dön
+bitir
+(kid 45 eş) ise
+34 ik_y çağır
+0 dön
+bitir
+(kid 46 eş) ise
+y_al çağır -> ey
+y_al çağır -> ed
+y_al çağır -> ek
+(ek ed et_bir çağır) -> et1
+(et1 ey et_bir çağır) -> er
+er 0 0 y_it çağır
+35 o_y çağır
+0 dön
+bitir
+kid ik_y çağır
+0 dön
+bitir
+işlev if_y(bas: sayı, bit: sayı) -> sayı
+bas -> s
+(bit bas eksilt) -> sn
+sn yinele
+((3 bellek_oku) 0 büyük) ise
+0 -> sn
+yoksa
+(s tt çağır) -> tip
+(tip 2 eş) ise
+51 k_y çağır
+(s tv çağır) s_y çağır
+52 k_y çağır
+0 0 0 y_it çağır
+yoksa
+(tip 1 eş) ise
+(s tb çağır) -> t0
+(s tu çağır) -> t1
+(t0 t1 kom_t çağır) -> kid
+(kid 0 büyük) ise
+kid if_k çağır
+yoksa
+(t0 t1 i_b çağır) -> fi
+((fi 0 küçük) değil) ise
+0 2 fi y_it çağır
+yoksa
+(t0 t1 d_b çağır) -> di
+(di 0 küçük) ise
+1 h_koy çağır
+0 -> sn
+yoksa
+49 k_y çağır
+di s_y çağır
+50 k_y çağır
+((503 (di 5 çarp) ekle) bellek_oku) 1 di y_it çağır
+bitir
+bitir
+bitir
+bitir
+bitir
+(s 1 ekle) -> s
+bitir
+bitir
+0 dön
+bitir
+işlev ok_b(n: sayı) -> sayı
+0 -> s
+n -> sn
+sn yinele
+((s tt çağır) 3 eş) ise
+s dön
+bitir
+(s 1 ekle) -> s
+bitir
+-1 dön
+bitir
+işlev st_d() -> sayı
+11 bellek_oku -> n
+(n 0 eş) ise
+0 dön
+bitir
+(0 tt çağır) -> t0
+(t0 1 eş) ise
+((0 tb çağır) (0 tu çağır) kom_t çağır) -> k0
+(k0 40 eş) ise
+0 dön
+bitir
+(k0 36 eş) ise
+(n 4 küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+((1 tb çağır) (1 tu çağır) d_a çağır) -> di
+((2 tb çağır) (2 tu çağır) tür_t çağır) -> et
+(et 0 küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+(503 (di 5 çarp) ekle) et bellek_yaz
+(et 1 eş) ise
+(504 (di 5 çarp) ekle) 1 bellek_yaz
+bitir
+19 bellek_oku -> gk
+59 k_y çağır
+gk s_y çağır
+60 k_y çağır
+di s_y çağır
+61 k_y çağır
+(3 tv çağır) s_y çağır
+47 k_y çağır
+19 (gk 1 ekle) bellek_yaz
+0 dön
+bitir
+(k0 33 eş) ise
+dal_y çağır
+54 k_y çağır
+0 dön
+bitir
+(k0 35 eş) ise
+((10 bellek_oku) 0 büyük) ise
+dal_p çağır
+55 k_y çağır
+bitir
+0 dön
+bitir
+(k0 31 eş) ise
+((5 bellek_oku) 0 küçük) ise
+30 k_y çağır
+yoksa
+31 k_y çağır
+bitir
+0 dön
+bitir
+bitir
+(n ok_b çağır) -> okp
+((okp 0 küçük) değil) ise
+9 0 bellek_yaz
+0 okp if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır -> et
+(((okp 1 ekle) tb çağır) ((okp 1 ekle) tu çağır) d_a çağır) -> di
+(503 (di 5 çarp) ekle) et bellek_yaz
+(et 1 eş) ise
+(504 (di 5 çarp) ekle) 1 bellek_yaz
+bitir
+83 k_y çağır
+di s_y çağır
+48 k_y çağır
+0 dön
+bitir
+((n 1 eksilt) tt çağır) -> ts
+((ts 1 eş) değil) ise
+1 h_koy çağır
+0 dön
+bitir
+(((n 1 eksilt) tb çağır) ((n 1 eksilt) tu çağır) kom_t çağır) -> ks
+(ks 32 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır
+53 k_y çağır
+1 dal_k çağır
+0 dön
+bitir
+(ks 34 eş) ise
+((0 tb çağır) (0 tu çağır) d_b çağır) -> di
+(di 0 küçük) ise
+1 h_koy çağır
+0 dön
+bitir
+56 k_y çağır
+di s_y çağır
+48 k_y çağır
+3 dal_k çağır
+0 dön
+bitir
+(ks 39 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır -> de
+(6 bellek_oku) -> bek
+((de 1 eş) ((bek 1 eş) değil) ve) ise
+3 h_koy çağır
+0 dön
+bitir
+62 k_y çağır
+sır_s çağır
+63 k_y çağır
+0 dön
+bitir
+(ks 21 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır -> ge
+(ge 1 eş) ise
+3 h_koy çağır
+0 dön
+bitir
+28 o_y çağır
+81 k_y çağır
+74 k_y çağır
+0 dön
+bitir
+(ks 22 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır -> ee
+((ee 1 eş) (ee 2 eş) veya) ise
+(ee 1 eş) ise
+3 h_koy çağır
+yoksa
+4 h_koy çağır
+bitir
+0 dön
+bitir
+29 o_y çağır
+81 k_y çağır
+74 k_y çağır
+0 dön
+bitir
+(ks 24 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır
+y_al çağır
+21 o_y çağır
+81 k_y çağır
+((5 bellek_oku) 0 küçük) ise
+74 k_y çağır
+yoksa
+75 k_y çağır
+bitir
+0 dön
+bitir
+(ks 26 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır -> ve1
+y_al çağır
+(ve1 1 eş) ise
+13 1 bellek_yaz
+bitir
+23 o_y çağır
+81 k_y çağır
+((5 bellek_oku) 0 küçük) ise
+74 k_y çağır
+yoksa
+75 k_y çağır
+bitir
+0 dön
+bitir
+(ks 30 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+y_al çağır
+27 o_y çağır
+81 k_y çağır
+0 dön
+bitir
+(ks 38 eş) ise
+9 0 bellek_yaz
+0 (n 1 eksilt) if_y çağır
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+1 ça_y çağır
+0 dön
+bitir
+0 dön
+bitir
+işlev i_kay() -> sayı
+11 bellek_oku -> n
+8 bellek_oku -> fi
+((n 4 küçük) (fi 63 büyük) veya) ise
+1 h_koy çağır
+0 dön
+bitir
+(2800 (fi 16 çarp) ekle) -> fy
+(1 tb çağır) -> ab
+(1 tu çağır) -> au
+fy (ab au ad_ö çağır) bellek_yaz
+(fy 1 ekle) ab bellek_yaz
+(fy 2 ekle) au bellek_yaz
+0 -> pa
+0 -> re
+3 -> s
+64 -> sn
+sn yinele
+((s n küçük) değil) ise
+0 -> sn
+yoksa
+(s tt çağır) -> tp
+(tp 5 eş) ise
+(s 1 ekle) -> s
+0 -> sn
+yoksa
+(tp 7 eş) ise
+(s 1 ekle) -> s
+yoksa
+(((s 2 ekle) tb çağır) ((s 2 ekle) tu çağır) tür_t çağır) -> pe
+(pe 0 küçük) ise
+1 h_koy çağır
+0 -> sn
+yoksa
+(fy (5 pa ekle) ekle) pe bellek_yaz
+(pa 1 ekle) -> pa
+(s 3 ekle) -> s
+bitir
+bitir
+bitir
+bitir
+bitir
+((s 1 ekle) n küçük) ise
+((s tt çağır) 3 eş) ise
+(((s 1 ekle) tb çağır) ((s 1 ekle) tu çağır) tür_t çağır) -> r2
+((r2 0 küçük) değil) ise
+r2 -> re
+bitir
+bitir
+bitir
+(fy 3 ekle) pa bellek_yaz
+(fy 4 ekle) re bellek_yaz
+8 (fi 1 ekle) bellek_yaz
+0 dön
+bitir
+işlev g1() -> sayı
+1 0 bellek_yaz
+8 0 bellek_yaz
+0 -> pd
+4096 -> sn
+sn yinele
+sat_t çağır -> n
+(n 0 küçük) ise
+0 -> sn
+yoksa
+(n 0 büyük) ise
+((0 tt çağır) 1 eş) ise
+((0 tb çağır) (0 tu çağır) kom_t çağır) -> k0
+((pd 0 eş) (k0 37 eş) ve) ise
+i_kay çağır
+(pd 1 ekle) -> pd
+yoksa
+(((n 1 eksilt) tt çağır) 1 eş) ise
+(((n 1 eksilt) tb çağır) ((n 1 eksilt) tu çağır) kom_t çağır) -> ks
+((ks 32 eş) (ks 34 eş) veya) ise
+(pd 1 ekle) -> pd
+yoksa
+((ks 35 eş) (pd 0 büyük) ve) ise
+(pd 1 eksilt) -> pd
+bitir
+bitir
+bitir
+bitir
+bitir
+bitir
+bitir
+bitir
+0 dön
+bitir
+işlev im_y(fi: sayı, gv: sayı) -> sayı
+(2800 (fi 16 çarp) ekle) -> fy
+(fy 3 ekle) bellek_oku -> pa
+40 k_y çağır
+fi s_y çağır
+52 k_y çağır
+0 -> s
+pa -> sn
+sn yinele
+42 k_y çağır
+s s_y çağır
+52 k_y çağır
+(s 1 ekle) -> s
+bitir
+(gv 1 eş) ise
+43 k_y çağır
+0 -> s2
+pa -> sl
+sl yinele
+45 k_y çağır
+s2 s_y çağır
+48 k_y çağır
+(s2 1 ekle) -> s2
+bitir
+yoksa
+44 k_y çağır
+bitir
+0 dön
+bitir
+işlev g2() -> sayı
+8 bellek_oku -> fs
+0 -> f
+fs -> fl
+fl yinele
+f 0 im_y çağır
+(f 1 ekle) -> f
+bitir
+81 k_y çağır
+1 0 bellek_yaz
+5 -1 bellek_yaz
+10 0 bellek_yaz
+4096 -> sn
+sn yinele
+((3 bellek_oku) 0 büyük) ise
+0 -> sn
+yoksa
+sat_t çağır -> n
+(n 0 küçük) ise
+0 -> sn
+yoksa
+(n 0 büyük) ise
+0 -> k0
+((0 tt çağır) 1 eş) ise
+((0 tb çağır) (0 tu çağır) kom_t çağır) -> k0
+bitir
+((k0 37 eş) ((5 bellek_oku) 0 küçük) ve) ise
+((1 tb çağır) (1 tu çağır) i_b çağır) -> fi
+5 fi bellek_yaz
+(2800 (fi 16 çarp) ekle) -> fy
+6 ((fy 4 ekle) bellek_oku) bellek_yaz
+7 0 bellek_yaz
+10 0 bellek_yaz
+3 -> ti
+0 -> pi
+64 -> pl
+pl yinele
+((ti n küçük) değil) ise
+0 -> pl
+yoksa
+(ti tt çağır) -> tp
+(tp 5 eş) ise
+0 -> pl
+yoksa
+(tp 7 eş) ise
+(ti 1 ekle) -> ti
+yoksa
+((ti tb çağır) (ti tu çağır) d_a çağır) -> ps
+(fy (5 pi ekle) ekle) bellek_oku -> pe
+(503 (ps 5 çarp) ekle) pe bellek_yaz
+(pe 1 eş) ise
+(504 (ps 5 çarp) ekle) 1 bellek_yaz
+bitir
+(pi 1 ekle) -> pi
+(ti 3 ekle) -> ti
+bitir
+bitir
+bitir
+bitir
+fi 1 im_y çağır
+yoksa
+(((5 bellek_oku) 0 küçük) değil) ise
+((k0 35 eş) ((10 bellek_oku) 0 eş) ve) ise
+sır_s çağır
+77 k_y çağır
+5 -1 bellek_yaz
+yoksa
+st_d çağır
+bitir
+bitir
+bitir
+bitir
+bitir
+bitir
+bitir
+((3 bellek_oku) 0 büyük) ise
+0 dön
+bitir
+ana_yay çağır
+1 0 bellek_yaz
+5 -1 bellek_yaz
+7 0 bellek_yaz
+10 0 bellek_yaz
+13 0 bellek_yaz
+19 0 bellek_yaz
+0 -> iç
+0 -> id0
+4096 -> ml
+ml yinele
+((3 bellek_oku) 0 büyük) ise
+0 -> ml
+yoksa
+sat_t çağır -> n
+(n 0 küçük) ise
+0 -> ml
+yoksa
+(n 0 büyük) ise
+0 -> k0
+((0 tt çağır) 1 eş) ise
+((0 tb çağır) (0 tu çağır) kom_t çağır) -> k0
+bitir
+((k0 37 eş) (iç 0 eş) ve) ise
+1 -> iç
+0 -> id0
+yoksa
+(iç 1 eş) ise
+(((n 1 eksilt) tt çağır) 1 eş) ise
+(((n 1 eksilt) tb çağır) ((n 1 eksilt) tu çağır) kom_t çağır) -> ks
+((ks 32 eş) (ks 34 eş) veya) ise
+(id0 1 ekle) -> id0
+yoksa
+(ks 35 eş) ise
+(id0 0 büyük) ise
+(id0 1 eksilt) -> id0
+yoksa
+0 -> iç
+bitir
+bitir
+bitir
+bitir
+yoksa
+st_d çağır
+bitir
+bitir
+bitir
+bitir
+bitir
+bitir
+sır_s çağır
+76 k_y çağır
+0 dön
+bitir
+boy_oku onayla -> giriş_boy
+0 giriş_boy bellek_yaz
+1 0 bellek_yaz
+2 28672 bellek_yaz
+3 0 bellek_yaz
+5 -1 bellek_yaz
+7 0 bellek_yaz
+8 0 bellek_yaz
+9 0 bellek_yaz
+10 0 bellek_yaz
+13 0 bellek_yaz
+19 0 bellek_yaz
+g1 çağır
+((3 bellek_oku) 0 eş) ise
+baş_yay çağır
+g2 çağır
+bitir
+(3 bellek_oku) -> sonuç
+sonuç durum_geç
+(sonuç 0 eş) ise
+2 bellek_oku -> yaz_son
+28672 (yaz_son 28672 eksilt) dilimle -> çıkış
+yoksa
+0 0 dilimle -> sıfır
+bitir
+bitir

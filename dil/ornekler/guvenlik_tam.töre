@@ -1,0 +1,21 @@
+töre
+girdi s sır 42
+girdi v veri 10
+s maskele -> ms
+ms gönder
+v onayla -> ov
+ov emir
+((3 4 ekle) 2 çarp) -> top
+0 -> sayac
+5 -> n
+n yinele
+  (sayac 1 ekle) -> sayac
+bitir
+(top sayac ekle) -> son
+(son 19 eş) ise
+  7 durum_geç
+yoksa
+  9 durum_geç
+bitir
+son gönder
+bitir

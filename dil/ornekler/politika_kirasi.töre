@@ -1,0 +1,67 @@
+töre 2
+# Bağlantısız ajan için bütçeli politika kirası örneği:
+# 0 = RED, 1 = İZİN, 2 = ÇEKİMSER
+# - Saat geri giderse veya kira süresi dolarsa: ÇEKİMSER
+# - Gerekli bir yüklem kesin yanlışsa: RED; bilinmiyorsa: ÇEKİMSER
+# - Ret sonrası dolanma eşiğine ulaşılırsa: RED
+# - Yıkıcı / geri alınamaz eylem doğrudan yürütülmez: ÇEKİMSER
+işlev kira_karar(başlangıç: sayı, süre: sayı, bilinen: sayı, değer: sayı, gerekli: sayı, şimdi: sayı) -> sayı
+  (süre 1 küçük) ise
+    2 dön
+  bitir
+  (şimdi başlangıç küçük) ise
+    2 dön
+  bitir
+  (((şimdi başlangıç eksilt) süre küçük) değil) ise
+    2 dön
+  bitir
+  ((((gerekli bilinen bit_ve) (değer bit_ters) bit_ve) 0 eş) değil) ise
+    0 dön
+  bitir
+  (((gerekli (bilinen bit_ters) bit_ve) 0 eş) değil) ise
+    2 dön
+  bitir
+  1 dön
+bitir
+
+işlev eylem_kapı(kira_sonuç: sayı, yıkıcı_eylem: sayı, ret_sayacı: sayı, ret_eşiği: sayı) -> sayı
+  ((ret_sayacı ret_eşiği küçük) değil) ise
+    0 dön
+  bitir
+  ((kira_sonuç 1 eş) değil) ise
+    kira_sonuç dön
+  bitir
+  ((yıkıcı_eylem 0 eş) değil) ise
+    2 dön
+  bitir
+  1 dön
+bitir
+
+1000 500 7 7 5 1200 kira_karar çağır -> karar_izin
+karar_izin 0 0 3 eylem_kapı çağır -> sonuç_izin
+sonuç_izin gönder
+
+1000 500 7 3 5 1200 kira_karar çağır -> karar_red
+karar_red 0 0 3 eylem_kapı çağır -> sonuç_red
+sonuç_red gönder
+
+1000 500 3 3 5 1200 kira_karar çağır -> karar_bilinmeyen
+karar_bilinmeyen 0 0 3 eylem_kapı çağır -> sonuç_bilinmeyen
+sonuç_bilinmeyen gönder
+
+1000 500 7 7 5 1500 kira_karar çağır -> karar_süresi_dolmuş
+karar_süresi_dolmuş 0 0 3 eylem_kapı çağır -> sonuç_süresi_dolmuş
+sonuç_süresi_dolmuş gönder
+
+1000 500 7 7 5 999 kira_karar çağır -> karar_saat_geri
+karar_saat_geri 0 0 3 eylem_kapı çağır -> sonuç_saat_geri
+sonuç_saat_geri gönder
+
+karar_izin 1 0 3 eylem_kapı çağır -> sonuç_yıkıcı
+sonuç_yıkıcı gönder
+
+karar_izin 0 3 3 eylem_kapı çağır -> sonuç_dolanma
+sonuç_dolanma gönder
+
+1 durum_geç
+bitir

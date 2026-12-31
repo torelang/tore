@@ -1,0 +1,10 @@
+töre
+işlev fakt(n: sayı) -> sayı
+  (n 2 küçük) ise
+    1 dön
+  bitir
+  (n ((n 1 eksilt) fakt çağır) çarp) dön
+bitir
+5 fakt çağır -> sonuc
+sonuc gönder
+bitir

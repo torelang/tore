@@ -1,0 +1,45 @@
+töre 2
+# Ornek nabiz cekirdegi (töre v0.2 + yerel --std koprusu)
+kullan "moduller/fabrika_politika.töre"
+
+dış tore_std_zaman_adim(sifirla: sayı) -> sayı
+dış tore_std_zaman_kalan() -> sayı
+dış tore_std_bellek_ekle(sabit: sayı, onem: sayı, kanit_kod: sayı) -> sayı
+dış tore_std_kanit_durum(kaynak_var: sayı, mis_duyum: sayı) -> sayı
+dış tore_std_yaz_satir(etiket: sayı, deger: sayı) -> sayı
+
+girdi sir_anahtar sır 918273
+girdi dis_gorev veri 2026
+
+# 1. Sir maskele ve dis gorevi onayla (derleme-ani IFC)
+sir_anahtar maskele -> guvenli_ozet
+guvenli_ozet gönder
+
+dis_gorev onayla -> onayli_gorev
+1 0 tore_std_kanit_durum dış_çağır -> kanit_kodu
+onayli_gorev kanit_kodu onay_gecidi çağır -> secili_komut
+1000 500 7 7 5 1200 kira_karar çağır -> kira_durum
+kira_durum 0 0 3 eylem_kapi çağır -> eylem_izin
+eylem_izin secili_komut 0 seç -> son_emir
+son_emir emir
+
+# 2. 13-adim tavanli nabiz dongusu (iken + dur + tore_zaman + tore_bellek)
+1 tore_std_zaman_adim dış_çağır -> _sf
+0 -> nabiz_say
+1 -> devam
+(devam 1 eş) iken
+  0 tore_std_zaman_adim dış_çağır -> saat_durum
+  (nabiz_say 1 ekle) -> nabiz_say
+  0 85 kanit_kodu tore_std_bellek_ekle dış_çağır -> bellek_dolu
+  (saat_durum 1 eş) ise
+    13 bellek_dolu tore_std_yaz_satir dış_çağır
+    0 -> devam
+    dur
+  bitir
+bitir
+
+nabiz_say gönder
+tore_std_zaman_kalan dış_çağır -> kalan_adim
+kalan_adim gönder
+29 durum_geç
+bitir

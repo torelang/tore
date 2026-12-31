@@ -1,0 +1,30 @@
+töre 2
+# Yapı, büyük bayt_alan ve güvenli C99 dış çağrı (FFI) örneği
+bayt_alan 4096
+
+yapı PaketÖzet
+  boyut: sayı
+  mühür_kodu: sayı
+  durum: sayı
+bitir
+
+dış c_kontrol(değer: sayı, çarpan: sayı) -> sayı
+
+girdi giriş_boy sayı 128
+girdi onaylı_veri veri 7
+
+0 65 bayt_yaz
+(0 bayt_oku) -> bayt_değer
+giriş_boy bayt_değer c_kontrol dış_çağır -> kontrol_toplam
+
+PaketÖzet yapı_kur -> özet
+özet boyut giriş_boy alan_yaz
+özet mühür_kodu kontrol_toplam alan_yaz
+özet durum 1 alan_yaz
+
+(özet mühür_kodu alan_oku) gönder
+(özet boyut alan_oku) gönder
+onaylı_veri onayla -> onaylı_sonuç
+onaylı_sonuç emir
+1 durum_geç
+bitir

@@ -1,0 +1,14 @@
+töre 2
+# Yapay zekâ ajanı güvenlik örneği:
+# 1) API anahtarı (sır) maskelenmeden gönderilemez (TORE_SIR_SIZINTI = 3)
+# 2) Dışarıdan gelen içerik (veri) onaylanmadan emir kanalına geçemez (TORE_VERI_EMIR = 4)
+girdi api_anahtar sır 918273
+girdi dış_istem veri 2026
+
+api_anahtar maskele -> güvenli_özet
+güvenli_özet gönder
+
+dış_istem onayla -> onaylı_iş
+onaylı_iş emir
+1 durum_geç
+bitir

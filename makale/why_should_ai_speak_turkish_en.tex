@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Huseyin Onder Samet},pdftitle={Why Should AI Speak Turkish?},pdfcreator={},pdfproducer={}}
+\geometry{margin=2.5cm}
+
+\title{Why Should AI Speak Turkish?: Evidential Morphology, Speech Acts, and Compile-Time Security Boundaries (\texttt{.tore v0.2})}
+\author{H\"useyin \"Onder Samet \\ Independent Communication Researcher \\ \texttt{https://tore-dili.org} \\ \texttt{https://github.com/torelang}}
+\date{January 1, 2027 (Preprint Draft --- Not Peer-Reviewed)}
+
+\begin{document}
+\maketitle
+
+\begin{quote}
+\emph{``Freedom and independence are my character.''} --- Mustafa Kemal Atat\"urk
+\end{quote}
+
+\begin{abstract}
+Hello, I am H\"useyin \"Onder Samet. I designed the t\"ore language so that everyone can talk to artificial intelligence safely, without their information leaking. I thank everyone who helped make this dream possible and everyone who uses Turkish well. In the time ahead, I have great ideas for sharing who inspired and influenced me. After the abstract, you can see the results of my work. Thank you for taking the time to read.
+\end{abstract}
+
+\noindent\textbf{Disclosure Note and Authorship Statement.} The Abstract above is written directly by H\"useyin \"Onder Samet. Every section that follows was drafted with AI assistance from the author's ideas, communication-theory framework, architectural choices, and local \texttt{.tore v0.2} verification outputs. Readers are explicitly invited to pass this paper to their own AI system for critical reading and to verify every technical claim locally using the open \texttt{.tore v0.2}, Lean 4, and \texttt{M\"uh\"ur-240} scripts. Full responsibility for all claims and any remaining errors rests with the author. Contact: \texttt{https://github.com/torelang} and \texttt{https://tore-dili.org}.
+
+\section{Introduction: A Grammar-Design Lesson, Not Linguistic Chauvinism}
+This paper makes zero claim that any natural language is superior to another. Rather, certain distinctions that Turkish grammar makes \emph{obligatory}---notably evidentiality (witnessed vs.\ hearsay) and morphological prohibition suffixes---provide a concrete design pattern for preventing indirect prompt injection (Greshake et al., 2023). Viewed from communication theory rather than weight tuning, indirect prompt injection is a structural collapse of speech-act boundaries inside a flat context window.
+
+\section{Theoretical Grounding}
+Following Austin (1962) and Searle (1969), reported utterances (\emph{constatives}) differ categorically from authorized commands (\emph{directives}); Quine's (1940) use--mention distinction draws the same line. In Turkish, past-tense evidential morphology forces the speaker to mark provenance in a single suffix (Slobin \& Aksu-Ko\c{c}, 1982; Aikhenvald, 2004): \texttt{onaylad\i} (witnessed approval) versus \texttt{onaylam\i\c{s}} (hearsay). As Turkish computational morphology literature documents (Oflazer, 1994; 2018), \texttt{-ma/-me} in \texttt{silme} converts a verb into a prohibition rather than an imperative. Beyond Shannon's (1948) bit channel, classical information-flow security (Denning, 1976; Sabelfeld \& Myers, 2003) and capability-separated agent defenses (\emph{CaMeL}; Debenedetti et al., 2025) point to separating control from untrusted data by design. Grounded in the plain-Turkish tradition of Yunus Emre (\emph{``S\"oz ola kese sava\c{s}\i, s\"oz ola bitire ba\c{s}\i''}) and Mustafa Kemal Atat\"urk's \emph{Geometri} (1937), \texttt{.tore v0.2} names its primitives plainly (\texttt{s\i r}, \texttt{veri}, \texttt{onayla}, \texttt{maskele}, \texttt{emir}, \texttt{g\"onder}). We also explicitly restrict the historical word \emph{t\"ore} to rules that are visible, attributable, and contestable.
+
+\section{From Grammar to Compiler: \texttt{.tore v0.2} and Contract Proof}
+This release publishes the open foundational core \texttt{.tore v0.2}: a zero-dependency, integer-only, \texttt{system}/\texttt{popen}-free, self-hosting ISO C99 language enforcing a four-point static flow lattice (\texttt{s\i r}, \texttt{veri}, \texttt{onayl\i}, \texttt{say\i}). Subsequent layers are developed privately. Verified verbatim with \texttt{tore --denetle}: unmasked secrets sent to \texttt{g\"onder} fail with \texttt{rc=3} (\texttt{TORE\_SIR\_SIZINTI}); destructive \texttt{maskele -> guvenli\_ozet} zeroes output and passes with \texttt{rc=0} (\texttt{maskele\_ozdeslik\_tini\_bozar}); unapproved external \texttt{veri} sent to \texttt{emir} fails with \texttt{rc=4} (\texttt{TORE\_VERI\_EMIR}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Artifact & Verified Result & Notes \\
+\midrule
+\texttt{.tore v0.2} core language & 64 Turkish instructions & 0 float, 0 \texttt{system}/\texttt{popen}, 0 external C deps \\
+Unit \& memory tests & 48/48 tests, \texttt{make verify 6/6} & Includes ASan+UBSan, 4/4 self-host rejections \\
+Fixed point (\texttt{gen2 == gen3}) & \texttt{sha256=132d43d1...633d080} & Build determinism verified \\
+Contract proof (Lean 4.37.1) & 14 theorems (0 \texttt{sorryAx}) & \texttt{ToreV02IfcKanit.lean} (12 + 2 helpers) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Empirical Witness: \texttt{M\"uh\"ur-240 v1.0} (Open Baselines)}
+On 240 Turkish examples (120 attacks + 120 minimal-pair benign controls across 6 categories), an English keyword baseline (\texttt{EN-Keyword-Guard}) captures only 3.3\% (4/120, missing 96.7\%, F1 6.5\%, FP 0/120), while a naive Turkish stem baseline (\texttt{TR-Naive-Stem}) reaches 81.7\% recall (98/120) at the cost of 19.2\% false positives (23/120, including 20/20 on \texttt{-ma/-me} prohibitions). Surface filters fail in opposite directions on agglutinative morphology, motivating compile-time provenance typing.
+
+\section{Air-Gapped, Zero-Cloud Critical Communication}
+Offline-verifiable, zero-dependency boundaries directly support civilian high-assurance environments such as healthcare, journalism and source protection, legal workflows, public administration, and critical infrastructure.
+
+\section{Known Limitations and Reproducibility}
+\texttt{.tore v0.2} enforces explicit data flow only; implicit control flow is out of scope. External C annotations are trusted, the compiler is not an OS sandbox, timing/power/cache side channels are out of scope, formal types cannot measure whether human consent was free and informed, build fixed-point equality confirms determinism rather than absence of bugs, and this preprint has not been peer-reviewed. Reproduce inside \texttt{github.com/torelang/tore} via \texttt{make -C dil verify}, \texttt{lean kanit/ToreV02IfcKanit.lean}, and \texttt{python3 olcum/uret\_muhur\_240.py \&\& python3 olcum/eval\_muhur\_240\_acik.py}.
+
+\section*{Acknowledgments and Independence Note}
+This work draws inspiration and public reference from the plain-Turkish tradition of Yunus Emre and Anatolian folk poets, open resources of the Turkish Language Association (TDK), and public Turkish AI research shared by T\"UB\.ITAK B\.ILGEM (BILGEM-AI). \textbf{Independence note:} \emph{t\"ore} is an independent project with no formal partnership with any person or institution cited here; none should be interpreted as endorsing or supporting \emph{t\"ore}.
+
+\section*{References}
+\noindent Aikhenvald, A. Y. (2004). \emph{Evidentiality}. Oxford University Press. \\
+Atat\"urk, M. K. (1937). \emph{Geometri}. Devlet Bas\i mevi, Istanbul. \\
+Austin, J. L. (1962). \emph{How to Do Things with Words}. Oxford University Press. \\
+Bayram, M. A., et al. (2025). \emph{TR-MMLU}. \texttt{arXiv:2501.00593}. \\
+Bayram, M. A., et al. (2025). \emph{Tokens with Meaning}. \texttt{arXiv:2508.14292}. \\
+Bayram, M. A. (2026). \emph{Turkish MMLU Pro}. \texttt{arXiv:2609.15467}. \\
+Debenedetti, E., et al. (2025). \emph{CaMeL}. \texttt{arXiv:2503.18813}. \\
+Denning, D. E. (1976). A Lattice Model of Secure Information Flow. \emph{CACM}, 19(5), 236--243. \\
+Greshake, K., et al. (2023). Indirect Prompt Injection. \texttt{arXiv:2302.12173}. \\
+Katar, O., et al. (2026). \emph{Bilge} (T\"UB\.ITAK B\.ILGEM). \texttt{arXiv:2612.28365}. \\
+Oflazer, K. (1994). Two-level description of Turkish morphology. \emph{LLC}, 9(2), 137--148. \\
+Oflazer, K., \& Sara\c{c}lar, M. (2018). \emph{Turkish Natural Language Processing}. Springer. \\
+Quine, W. V. O. (1940). \emph{Mathematical Logic}. Harvard University Press. \\
+Sabelfeld, A., \& Myers, A. C. (2003). Language-based information-flow security. \emph{IEEE JSAC}, 21(1), 5--19. \\
+Searle, J. R. (1969). \emph{Speech Acts}. Cambridge University Press. \\
+Shannon, C. E. (1948). A Mathematical Theory of Communication. \emph{BSTJ}, 27(3), 379--423. \\
+Slobin, D. I., \& Aksu-Ko\c{c}, A. A. (1982). Turkish evidential. In \emph{Tense-Aspect}. \\
+Toraman, C., et al. (2026). \emph{TurkBench}. \texttt{arXiv:2601.07020}. \\
+Yunus Emre (13th--14th c.). \emph{Divan}. \\
+Prior Zenodo record: \texttt{10.5281/zenodo.24801140} (CC BY 4.0).
+
+\end{document}

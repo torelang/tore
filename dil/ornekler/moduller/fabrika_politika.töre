@@ -1,0 +1,41 @@
+töre 2
+# Yeniden kullanilabilir politika modulu (0=RED, 1=IZIN, 2=CEKIMSER)
+işlev kira_karar(baslangic: sayı, sure: sayı, bilinen: sayı, deger: sayı, gerekli: sayı, simdi: sayı) -> sayı
+  (sure 1 küçük) ise
+    2 dön
+  bitir
+  (simdi baslangic küçük) ise
+    2 dön
+  bitir
+  (((simdi baslangic eksilt) sure küçük) değil) ise
+    2 dön
+  bitir
+  ((((gerekli bilinen bit_ve) (deger bit_ters) bit_ve) 0 eş) değil) ise
+    0 dön
+  bitir
+  (((gerekli (bilinen bit_ters) bit_ve) 0 eş) değil) ise
+    2 dön
+  bitir
+  1 dön
+bitir
+
+işlev eylem_kapi(kira_sonuc: sayı, yikici_eylem: sayı, ret_sayaci: sayı, ret_esigi: sayı) -> sayı
+  ((ret_sayaci ret_esigi küçük) değil) ise
+    0 dön
+  bitir
+  ((kira_sonuc 1 eş) değil) ise
+    kira_sonuc dön
+  bitir
+  ((yikici_eylem 0 eş) değil) ise
+    2 dön
+  bitir
+  1 dön
+bitir
+
+işlev onay_gecidi(komut: onaylı, kanit: sayı) -> sayı
+  (kanit 2 küçük) ise
+    0 dön
+  bitir
+  komut dön
+bitir
+bitir

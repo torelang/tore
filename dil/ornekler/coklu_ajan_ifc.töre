@@ -1,0 +1,55 @@
+töre 2
+# Çoklu-ajan bilgi akışı kontrolü (IFC) ve değişmez zarf örneği:
+# 1) Kaynak maskesi birleşir (bit_veya); bütünlük en düşük düzeye iner (min).
+# 2) Onaysız dış veri 'onaylı' alana veya 'onaylı' işleve geçemez (kod 4).
+# 3) Maskesiz sır 'sayı' alanına veya 'gönder' kanalına geçemez (kod 3).
+yapı AjanZarfı
+  kaynak_maske: sayı
+  bütünlük: sayı
+  komut_kodu: onaylı
+  mahrem_anahtar: sır
+bitir
+
+işlev kaynak_birleştir(a: sayı, b: sayı) -> sayı
+  (a b bit_veya) dön
+bitir
+
+işlev bütünlük_birleştir(a: sayı, b: sayı) -> sayı
+  (a b küçük) ise
+    a dön
+  yoksa
+    b dön
+  bitir
+bitir
+
+işlev ajan_b_kapı(komut: onaylı, bütünlük: sayı) -> sayı
+  (bütünlük 1 küçük) ise
+    0 dön
+  bitir
+  komut dön
+bitir
+
+girdi ajan_a_sır sır 918273
+girdi dış_ileti veri 404
+girdi yerel_kaynak sayı 1
+girdi dış_kaynak sayı 2
+
+yerel_kaynak dış_kaynak kaynak_birleştir çağır -> birleşik_kaynak
+3 1 bütünlük_birleştir çağır -> birleşik_bütünlük
+dış_ileti onayla -> onaylı_komut
+
+AjanZarfı yapı_kur -> zarf
+zarf kaynak_maske birleşik_kaynak alan_yaz
+zarf bütünlük birleşik_bütünlük alan_yaz
+zarf komut_kodu onaylı_komut alan_yaz
+zarf mahrem_anahtar ajan_a_sır alan_yaz
+
+(zarf kaynak_maske alan_oku) gönder
+(zarf bütünlük alan_oku) gönder
+(zarf mahrem_anahtar alan_oku) maskele -> güvenli_özet
+güvenli_özet gönder
+
+(zarf komut_kodu alan_oku) (zarf bütünlük alan_oku) ajan_b_kapı çağır -> yürütülecek
+yürütülecek emir
+1 durum_geç
+bitir

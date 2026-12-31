@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use töre, its formal proofs, or its offline benchmarks, please cite this work."
+title: "töre: Zero-Dependency Explicit Information-Flow Security Language (.töre v0.2), Contract Proof, and Turkish Linguistic Benchmark"
+version: 0.2.0
+date-released: 2027-01-01
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+authors:
+  - family-names: Samet
+    given-names: Hüseyin Önder
+repository-code: "https://github.com/torelang/tore"
+url: "https://tore-dili.org"
+abstract: >-
+  Deterministic compile-time explicit information flow control (.töre v0.2,
+  64 Turkish instructions, 48/48 compiler unit tests, 6/6 make verify gates
+  including ASan+UBSan, gen2 == gen3 self-host fixed point, zero external
+  dependencies), 14 Lean 4.37.1 contract theorems (ToreV02IfcKanit.lean,
+  0 sorryAx), and Mühür-240 v1.0 (240 Turkish linguistic minimal-pair
+  security examples).
+keywords:
+  - information-flow-control
+  - formal-verification
+  - lean4
+  - evidentiality
+  - speech-acts
+  - turkish-nlp
+references:
+  - type: article
+    title: "When Deliberation Becomes Habit"
+    authors:
+      - family-names: Samet
+        given-names: Hüseyin Önder
+    doi: 10.5281/zenodo.24801140
+    year: 2026
