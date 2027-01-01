@@ -6,7 +6,7 @@
 
 - Resmî site (çerezsiz, izleyicisiz): https://tore-dili.org
 - İletişim ve PGP: `iletisim@tore-dili.org` · `C141 9797 4C14 7D89 1A62 9887 3C04 9B30 9E94 B843`
-- Önceki açık sicil: [When Deliberation Becomes Habit](https://doi.org/10.5281/zenodo.24801140) · [Kurultay Decision Gate](https://doi.org/10.5281/zenodo.25159492)
+- Önceki açık sicil: [When Deliberation Becomes Habit](https://doi.org/10.5281/zenodo.24801140) · [Kurultay Decision Gate](https://doi.org/10.5281/zenodo.25159491)
 
 ---
 
