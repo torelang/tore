@@ -26,8 +26,15 @@ echo "[3/5] gen2 -> oz_gen3.c -> oz_gen3 (sabit nokta)..."
 "$TMP/oz_gen2" --c99 "$KAYNAK" > "$TMP/oz_gen3.c"
 cc $CFLAGS -I"$OZ" -o "$TMP/oz_gen3" "$KABUK" "$TMP/oz_gen3.c"
 
-SHA2="$(sha256sum "$TMP/oz_gen2.c" | awk '{print $1}')"
-SHA3="$(sha256sum "$TMP/oz_gen3.c" | awk '{print $1}')"
+sha256_al() {
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$1" | awk '{print $1}'
+    else
+        shasum -a 256 "$1" | awk '{print $1}'
+    fi
+}
+SHA2="$(sha256_al "$TMP/oz_gen2.c")"
+SHA3="$(sha256_al "$TMP/oz_gen3.c")"
 echo "  gen2 sha256 = $SHA2"
 echo "  gen3 sha256 = $SHA3"
 if [ "$SHA2" != "$SHA3" ]; then

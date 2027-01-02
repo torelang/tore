@@ -1,4 +1,7 @@
 /* töre v0.2 — Güvenli modül önişleyicisi (kullan "goreli/yol.töre") */
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE
+#endif
 #define _POSIX_C_SOURCE 200809L
 #include "tore_ic.h"
 
@@ -345,6 +348,15 @@ static int modul_genislet(ModulDurum *m, const char *ust_taban, const char *gore
         free(icerik);
         mod_hata(m, TORE_HATA_SINIR, 1u, "gecersiz dosya yolu");
         return -1;
+    }
+    if (kok_mu) {
+        char *gercek = realpath(taban_dir, NULL);
+        if (gercek) {
+            if (strlen(gercek) < sizeof(taban_dir)) {
+                snprintf(taban_dir, sizeof(taban_dir), "%s", gercek);
+            }
+            free(gercek);
+        }
     }
 
     m->aktif_id[m->aktif_say] = kimlik;

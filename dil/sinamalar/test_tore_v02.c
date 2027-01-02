@@ -1,3 +1,6 @@
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE
+#endif
 #define _POSIX_C_SOURCE 200809L
 #include "tore_derleyici.h"
 
@@ -394,7 +397,7 @@ int main(void) {
         fputs("töre 2\nkullan \"../gizli.töre\"\nbitir\n", fm);
         fclose(fm);
 
-        ToreDerleSonuc rm, rc1, re1;
+        ToreDerleSonuc rm = {0}, rc1 = {0}, re1 = {0};
         int ok = (tore_derle_dosya("/tmp/tore_v02_mod_main.töre", &rm) == 0 &&
                   tore_derle_dosya("/tmp/tore_v02_mod_cyc1.töre", &rc1) == TORE_HATA_SINIR &&
                   tore_derle_dosya("/tmp/tore_v02_mod_esc.töre", &re1) == TORE_HATA_SINIR);
@@ -713,7 +716,7 @@ int main(void) {
         snprintf(p_mod, sizeof(p_mod), "%s/bozuk.töre", td);
         int ok48 = 1;
         FILE *fp = NULL;
-        ToreDerleSonuc mr;
+        ToreDerleSonuc mr = {0};
 
         fp = fopen(p_hedef, "wb"); if (fp) { fputs("işlev h() -> sayı\n  1 dön\nbitir\n", fp); fclose(fp); }
         if (symlink(p_hedef, p_bag) != 0) ok48 = 0;
