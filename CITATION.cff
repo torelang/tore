@@ -25,6 +25,14 @@ keywords:
   - evidentiality
   - speech-acts
   - turkish-nlp
+preferred-citation:
+  type: article
+  title: "Neden Yapay Zekâ Türkçe Konuşmalı? / Why Should AI Speak Turkish?"
+  authors:
+    - family-names: Samet
+      given-names: Hüseyin Önder
+  doi: 10.5281/zenodo.25870849
+  year: 2027
 references:
   - type: article
     title: "When Deliberation Becomes Habit"
@@ -32,4 +40,11 @@ references:
       - family-names: Samet
         given-names: Hüseyin Önder
     doi: 10.5281/zenodo.24801140
+    year: 2026
+  - type: article
+    title: "Kurultay: Decision Gate"
+    authors:
+      - family-names: Samet
+        given-names: Hüseyin Önder
+    doi: 10.5281/zenodo.25159491
     year: 2026

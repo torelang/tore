@@ -6,6 +6,7 @@
 
 - Resmî site (çerezsiz, izleyicisiz): https://tore-dili.org
 - İletişim ve PGP: `iletisim@tore-dili.org` · `C141 9797 4C14 7D89 1A62 9887 3C04 9B30 9E94 B843`
+- Ana ön-baskı (Zenodo · TR/EN): [Neden Yapay Zekâ Türkçe Konuşmalı?](https://doi.org/10.5281/zenodo.25870849)
 - Önceki açık sicil: [When Deliberation Becomes Habit](https://doi.org/10.5281/zenodo.24801140) · [Kurultay Decision Gate](https://doi.org/10.5281/zenodo.25159491)
 
 ---
@@ -57,4 +58,4 @@ python3 olcum/uret_muhur_240.py && python3 olcum/eval_muhur_240_acik.py
 
 **töre** is a zero-dependency, integer-only ISO C99 explicit information-flow security language built on Turkish evidential morphology (`-dı` witnessed vs. `-mış` hearsay) and prohibition suffixes (`-ma/-me`). Unmasked secrets cannot leave the channel (`rc=3`); unapproved external data cannot become a command (`rc=4`).
 
-Run offline: `make -C dil verify`, `lean kanit/ToreV02IfcKanit.lean`, and `python3 olcum/uret_muhur_240.py && python3 olcum/eval_muhur_240_acik.py`. See `makale/why_should_ai_speak_turkish_en.md` for the preprint draft (not peer-reviewed) and the limitations above.
+Run offline: `make -C dil verify`, `lean kanit/ToreV02IfcKanit.lean`, and `python3 olcum/uret_muhur_240.py && python3 olcum/eval_muhur_240_acik.py`. See [Zenodo (10.5281/zenodo.25870849)](https://doi.org/10.5281/zenodo.25870849) or `makale/why_should_ai_speak_turkish_en.md` for the preprint (not peer-reviewed) and the limitations above.
