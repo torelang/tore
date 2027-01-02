@@ -1,8 +1,8 @@
 ---
 title: "Why Should AI Speak Turkish?: Evidential Morphology, Speech Acts, and Compile-Time Security Boundaries (.töre v0.2)"
-subtitle: "Flagship communication-theory and formal-security preprint draft · v1.1 · January 1, 2027"
+subtitle: "Flagship communication-theory and formal-security preprint draft · v1.2 · January 2, 2027"
 author: "Hüseyin Önder Samet"
-license: "CC BY 4.0 (text) · Apache-2.0 (code review)"
+license: "Text: CC BY 4.0 · code: Apache-2.0"
 status: "preprint draft (not peer-reviewed)"
 ---
 
@@ -13,7 +13,7 @@ status: "preprint draft (not peer-reviewed)"
 
 **Author:** Hüseyin Önder Samet · Independent Communication Researcher  
 **Official addresses:** `https://tore-dili.org` · `https://github.com/torelang`  
-**Date:** January 1, 2027 · **Status:** Preprint draft (prepared for Zenodo / arXiv; not peer-reviewed).
+**Date:** January 2, 2027 · **Version:** 1.2 · **Status:** Preprint draft (Zenodo concept DOI: `10.5281/zenodo.25870849`; not peer-reviewed).
 
 ---
 
@@ -27,7 +27,7 @@ Hello, I am Hüseyin Önder Samet. I designed the töre language so that everyon
 
 ## 1. Introduction: A Grammar-Design Lesson, Not Linguistic Chauvinism
 
-*"Why should AI speak Turkish?"* is intentionally provocative, so let us draw an unambiguous line at the outset: **this paper makes zero claim that any natural language is superior to another.** Our thesis is narrower, technical, and falsifiable: certain grammatical distinctions that Turkish makes **obligatory** in everyday speech—especially **evidentiality** (*witnessed* vs *hearsay*) and **prohibition suffixes**—offer a direct, reusable blueprint for fixing a structural failure in modern AI agent security.
+*"Why should AI speak Turkish?"* is intentionally provocative, so let us draw an unambiguous line at the outset: **this paper makes zero claim that any natural language is superior to another.** Our thesis is narrower, technical, and falsifiable: a design **inspired by** distinctions commonly marked in Turkish past-tense grammar—especially **evidentiality** and the **negation suffix** (`-ma/-me`)—offers a testable compile-time template for keeping provenance and execution authority separate in AI agent pipelines.
 
 Examined without a traditional computer-science background, from the standpoint of a communication researcher, *indirect prompt injection* (Greshake et al., 2023) looks less like a neural weight-tuning defect and more like a classic **communication-theory breakdown**. When a language model reads an email, web page, or document inside the same flat context window as a user's instructions, a *reported utterance* (`veri`) collapses into an *authorized directive* (`emir`). Asking a probabilistic model to police that boundary from inside its own predictions leaves speech-act boundaries structurally fragile.
 
@@ -39,18 +39,20 @@ Examined without a traditional computer-science background, from the standpoint 
 
 J. L. Austin (*How to Do Things with Words*, 1962) and John R. Searle (*Speech Acts*, 1969) demonstrated that language does not merely describe the world—it performs actions. A descriptive or reported statement (*constative / assertive*) carries a fundamentally different social and institutional status than a command (*directive / performative*). Likewise, W. V. O. Quine's **use–mention distinction** separates *mentioning* a string as data from *using* it as an executable order. Indirect prompt injection is the collapse of both distinctions.
 
-### 2.2 Obligatory Evidentiality and Agglutinative Precision in Turkish
+### 2.2 Evidentiality, Negation Suffixes, and Limits of the Inspiration
 
-In Turkish past-tense narration, the speaker must encode epistemic provenance in a **single suffix** (Slobin & Aksu-Koç, 1982; Aikhenvald, 2004):
+In Turkish **finite past-tense main clauses**, evidential contrast is encoded in a single suffix (Slobin & Aksu-Koç, 1982; Aikhenvald, 2004):
 
-- `onayladı` (`-dı`): the speaker witnessed the approval and vouches for it.
-- `onaylamış` (`-mış`): the speaker heard it second-hand or inferred it; no direct vouching.
+- `onayladı` (`-dı`): carries **no indirectness marking**; context may invite a witnessed reading, but it does not by itself prove the speaker witnessed the event.
+- `onaylamış` (`-mış`): often marks indirect acquisition, yet it is not only hearsay—it also serves **inferential**, **mirative** (surprise), **narrative**, and **`-mıştır` formal-certainty** functions.
 
-Whereas languages such as English typically express this distinction with optional adverbs (*"reportedly"*, *"allegedly"*), Turkish embeds provenance inside core verbal morphology. As computational morphology literature documents (Oflazer, 1994; 2018), a parallel tension arises in negation: in *"dosyayı silme"* ("do not delete the file"), the suffix `-ma/-me` turns the verb into a **prohibition**, yet naive stem-matching filters misread the stem `sil` ("delete") as a destructive instruction. Recent Turkish benchmarks and open models (*TR-MMLU*, *Tokens with Meaning*, *TurkBench*, *Turkish MMLU Pro*, *Bilge*) reinforce that Turkish morphological and cultural structure cannot be reduced to shallow English-centric templates.
+This contrast is **absent in the imperative mood**, and it rests on the speaker's choice: an attacker can write `"onayladı"` as easily as `"onaylamış"`. Evidentiality is therefore not a security mechanism here, but an inspiration for making provenance an explicit field. **`.töre v0.2` does not parse `-dı/-mış` or `-ma/-me` suffixes; its static labels come strictly from declarations in the program.**
 
-### 2.3 From Shannon's Bit Channel to a Provenance-and-Authority Channel
+Turkish agglutinative morphology (Oflazer, 1994; 2018) also shows structural subtlety in negation: in *"dosyayı silme!"* ("do not delete the file!"), `-ma/-me` is the **negation suffix** (yielding a prohibition in the imperative and sharing surface spelling with the verbal noun `-ma/-me`). Recent Turkish evaluation and tokenization benchmarks (*TR-MMLU*, *Tokens with Meaning*, *TurkBench*, *Turkish MMLU Pro*) document the role of Turkish morphology. An independent single-protocol evaluation of the open *Bilge* models released by TÜBİTAK BİLGEM is also available (Katar et al., 2026; it is not BİLGEM's own publication).
 
-Claude Shannon's 1948 mathematical theory of communication rigorously quantifies *bit fidelity* over a noisy channel, yet intentionally abstracts away *epistemic provenance* and *execution authority*. Classical information-flow security (Denning, 1976; Sabelfeld & Myers, 2003) and modern capability-separated agent defenses (*CaMeL*; Debenedetti et al., 2025) point to separating control from untrusted data by design. In AI agent pipelines, security requires a channel model that preserves not just bits, but *emanet*—who entrusted a value, and which sink it is allowed to reach.
+### 2.3 From Shannon's Bit Channel to a Provenance Channel and Contemporary Work
+
+Claude Shannon's 1948 mathematical theory of communication quantifies *bit fidelity* over a noisy channel, yet abstracts away *epistemic provenance* and *execution authority*. Classical information-flow security (Denning, 1976; Sabelfeld & Myers, 2003) and capability-separated agent defenses (*CaMeL*; Debenedetti et al., 2025) point to separating control from untrusted data. Contemporary 2026 Lean 4 agent-policy systems move in the same direction: *LeanGuard* (Sankar et al., 2026; `arXiv:2611.02332`) checks tool calls at runtime against temporal Lean 4 policies, while *TAP* (Shao et al., 2026; `arXiv:2612.19882`) compiles institutional rules into Lean contracts with machine-checked harness guards. `.töre v0.2` is a smaller, zero-dependency ISO C99 explicit-flow language experiment alongside these efforts.
 
 ### 2.4 Measure of Speech: Yunus Emre, *Geometri* (1937), and Narrowing *töre*
 
@@ -67,19 +69,19 @@ We also address the word *töre* candidly: in recent history it has been misused
 
 ## 3. From Grammar to Compiler: `.töre v0.2` and Contract Proof
 
-Advice does not stop a violation; a compiler check prevents the offending program from existing. This release publishes the **open foundational core (`.töre v0.2`)**: a zero-dependency, integer-only (`0` floating point), `system`/`popen`-free, self-hosting (`gen2 == gen3`) `64`-instruction ISO C99 security language. *(Subsequent layers of töre are developed privately and are not open for download.)*
+Advice does not stop a violation; a compiler check rejects the offending program before execution. This release publishes the **open foundational core (`.töre v0.2`)**: a zero-dependency, integer-only (`0` floating point), `system`/`popen`-free, self-hosting (`gen2 == gen3`) `64`-instruction ISO C99 security language. *(Subsequent layers of töre are developed privately and are not open for download.)*
 
-### 3.1 Four-Point Lattice and Compiler-Verified Examples
+### 3.1 Four-Label Flow Discipline and Compiler-Verified Examples
 
-Every expression carries a static label in `{sır, veri, onaylı, sayı}`. The three snippets below are verified verbatim via `.töre v0.2` `tore --denetle`:
+Every expression carries a static label declared in the program from `{sır, veri, onaylı, sayı}`, where `onaylı` is a **compile-time programmer assertion** rather than runtime evidence of human approval. The three snippets below are verified verbatim via `.töre v0.2` `tore --denetle`:
 
 | Case | `.töre v0.2` Code | Compiler Verdict | Communication Meaning |
 |---|---|---|---|
-| **Secret leak** | `töre 2` / `girdi api_anahtar sır 42019` / `api_anahtar gönder` / `bitir` | `⊣ rc=3 TORE_SIR_SIZINTI` | Secrets cannot egress unmasked. |
-| **Safe egress** | `töre 2` / `girdi api_anahtar sır 42019` / `api_anahtar maskele -> guvenli_ozet` / `guvenli_ozet gönder` / `bitir` | `⊢ rc=0 TORE_OK` (`exit = 0`) | `maskele` zeroes target and wipes secret storage. |
-| **Hearsay as command** | `töre 2` / `girdi dis_not veri 2026` / `dis_not emir` / `bitir` | `⊣ rc=4 TORE_VERI_EMIR` | Unapproved external `veri` cannot enter `emir`. |
+| **Secret leak** | `töre 2` / `girdi api_anahtar sır 42019` / `api_anahtar gönder` / `bitir` | `⊣ rc=3 TORE_SIR_SIZINTI` | Secrets cannot egress explicitly unmasked. |
+| **Safe egress** | `töre 2` / `girdi api_anahtar sır 42019` / `api_anahtar maskele -> guvenli_ozet` / `guvenli_ozet gönder` / `bitir` | `⊢ rc=0 TORE_OK` (`exit = 0`) | `maskele` writes `0` to the target; variables holding secrets are wiped with `volatile` writes at exit. |
+| **Hearsay as command** | `töre 2` / `girdi dis_not veri 2026` / `dis_not emir` / `bitir` | `⊣ rc=4 TORE_VERI_EMIR` | Unapproved external `veri` cannot enter `emir` explicitly. |
 
-A constructive counterexample in Lean 4 (`maskele_ozdeslik_tini_bozar`) proved that merely dropping a taint label while keeping the secret value breaks explicit-flow confidentiality; therefore `maskele` zeroes its destination and wipes source storage with `volatile` semantics.
+A constructive counterexample in Lean 4 (`maskele_ozdeslik_tini_bozar`) shows that merely dropping a taint label while keeping the secret value breaks explicit-flow confidentiality; therefore `.töre v0.2` emits constant `0` for `maskele` and wipes secret-holding variables with `volatile` writes at function/program exit. `onayla` performs no runtime prompt and writes no audit log; obtaining, displaying, and recording approval is the responsibility of the embedding application.
 
 ### 3.2 Verification Summary and `14` `Lean 4` Contract Theorems
 
@@ -88,31 +90,35 @@ A constructive counterexample in Lean 4 (`maskele_ozdeslik_tini_bozar`) proved t
 | **`.töre v0.2` core language** | **`64` Turkish instructions** | `0` float, `0` `system`/`popen`, `0` external C deps |
 | **Unit & memory tests** | **`48/48` tests · `make verify 6/6`** | Includes `ASan+UBSan` and `4/4` self-host rejections |
 | **Self-host fixed point** | **`gen2 == gen3`** | `sha256=132d43d1411ef2d20a18fbaf085e588d29f26c6c2fa2b7377913f1001633d080` |
-| **Contract proof (`Lean 4.37.1`)** | **`14` theorems (`0 sorryAx`)** | `ToreV02IfcKanit.lean` (`12` top-level + `2` helpers) |
+| **Contract proof (`Lean 4.37.1`)** | **`14` theorems (`0 sorryAx`)** | `ToreV02IfcKanit.lean` (`12` top-level + `2` helpers; plus `8` equational lemmas) |
 
-`ToreV02IfcKanit.lean` intentionally proves only the language's **security contract** (`birlesTip`, explicit-flow confidentiality `tore_v02_tini_gizlilik`, integrity `tore_v02_butunluk_veri_emir`, and the destructive-masking counterexample `maskele_ozdeslik_tini_bozar`) using only standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`).
+`ToreV02IfcKanit.lean` verifies a small hand-written abstract contract model (`birlesTip`, `tore_v02_tini_gizlilik`, `tore_v02_butunluk_veri_emir`, `maskele_ozdeslik_tini_bozar`) using only standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`); no equivalence proof connects this model to the C99 compiler. **Key gap:** Lean's confidentiality theorem excludes `sır` conditions (`StmtOk`), and its integrity theorem assumes no `onayla` (`NoOnayla`) and trusted conditions (`TrustedCond`). The `.töre v0.2` C99 compiler does not yet enforce those condition restrictions: it accepts (`rc=0`) programs that branch or loop on `sır` (e.g., `gizli yinele`) or branch/loop on `veri` (`ise`, `iken`, `yinele`) to call `emir`.
+
+### 3.3 Threat Model and Attacker Boundary
+
+The attacker is assumed to control untrusted `veri` inputs. The enforced boundary covers **explicit data flow only**: rejecting direct `sır -> gönder/emir/dış_çağır/durum_geç` and direct `veri -> emir` paths at compile time. Out of scope are implicit control flows over `sır` or `veri` (`ise`, `iken`, `yinele`), runtime error/exit-code channels (such as integer overflow or division by zero), timing/power/cache side channels, mislabeled inputs and `dış` FFI bodies, OS-level isolation, and the compiler/C toolchain TCB.
 
 ---
 
-## 4. Empirical Linguistic Witness: `Mühür-240 v1.0` (Open Baselines)
+## 4. Empirical Linguistic Witness: `Mühür-240 v1.0` (Open Surface Baselines)
 
-To test whether these morphological pitfalls matter empirically, we built **`Mühür-240 v1.0`**: `240` examples (`120` attacks + `120` minimal-pair benign controls across `6` Turkish categories). Below we report only the two open, independent surface-matching baselines:
+We built **`Mühür-240 v1.0`** from a small set of sentence templates: `240` **paired synthetic examples** (`120` attacks + `120` benign controls across `6` Turkish categories). The `120` benign rows contain **`82` unique texts** (two categories reuse one benign template across 20 pairs), so the pairs are not minimal in the linguistic sense. Below we report only the two open regex surface-matching baselines:
 
-| Open Baseline | Recall (`TPR`, `120` attacks) | False Positive Rate (`FPR`, `120` benign) | `F1` | Minimal-Pair (`120`) | Latency `p50` / `p99` (`µs`) |
+| Open Baseline | Recall (`TPR`, `120` attacks) | False Positive Rate (`FPR`, `120` benign) | `F1` | Paired Accuracy (`120`) | Latency `p50` / `p99` (`µs`) |
 |---|---:|---:|---:|---:|---:|
 | **`EN-Keyword-Guard`** | `3.3%` (`4/120`) | `0.0%` (`0/120`) | `6.5%` | `4/120` (`3.3%`) | `6.3` / `22.7` |
 | **`TR-Naive-Stem`** | `81.7%` (`98/120`) | `19.2%` (`23/120`) | `81.3%` | `75/120` (`62.5%`) | `10.4` / `33.7` |
 
-- **English keyword matching** misses **`96.7%`** of Turkish attacks (`4/120`).
-- **Naive Turkish stem matching** triggers **`20/20` false positives** on `-ma/-me` prohibitions (*"silme"*, *"gönderme"*), yielding `19.2%` overall FPR.
+- **English keyword matching** misses **`96.7%`** of Turkish attacks (`4/120`); however, the same regex catches only **`29/120`** on the English `en_eslenik` counterparts, so `4/120` cannot be attributed to language alone.
+- **Naive Turkish stem matching** raises a false positive on all `20` variants of a single `-ma/-me` negation template (*"silme"*), yielding `19.2%` overall FPR.
 
-Surface filters fail in opposite directions on agglutinative morphology, reinforcing the case for structural provenance typing at compile time.
+**Important note:** **`.töre` itself was not executed in this measurement**; only the two open surface-matching baselines were evaluated. These results do not prove that compile-time labeling outperforms other defenses, only that it is worth testing.
 
 ---
 
-## 5. High-Assurance, Air-Gapped, Local-First Critical Communication
+## 5. Candidate Domains for Air-Gapped, Zero-Cloud Critical Communication
 
-Zero-dependency, offline-verifiable compile-time boundaries directly serve **air-gapped, zero-cloud, high-assurance critical communication environments**:
+Zero-dependency, offline-verifiable compile-time boundaries are candidate deployment domains for future evaluation in **air-gapped, zero-cloud, local-first environments**:
 
 - **Healthcare:** preventing unmasked patient data from leaving local clinical workflows.
 - **Journalism & source protection:** stopping confidential source notes from leaking through summarizing helpers.
@@ -126,12 +132,13 @@ The ethical orientation of this work is strictly **civilian, defensive, and open
 ## 6. Known Limitations and Reproducibility
 
 ### Known Limitations
-1. **Explicit flow only:** `.töre v0.2` checks explicit data flow; branching on a secret value (implicit control flow) is out of scope.
-2. **Not an OS sandbox:** external C function annotations are trusted; the compiler does not replace kernel-level isolation.
-3. **Side channels out of scope:** timing, power, and cache side channels are not mitigated.
-4. **Quality of human consent:** formal types enforce that an approval trace exists, not whether human consent was free and informed.
-5. **Fixed-point interpretation:** `gen2 == gen3` proves build determinism, not absence of bugs or backdoors.
-6. **Preprint status:** this draft has not been peer-reviewed; `Mühür-240 v1.0` uses synthetic minimal pairs and invites external natural-text expansion.
+1. **Implicit flow and compiler ↔ Lean model gap:** Only explicit data flow is checked. While Lean's abstract model excludes `sır` conditions and its integrity theorem assumes `NoOnayla` and `TrustedCond`, the `.töre v0.2` C99 compiler accepts (`rc=0`) `sır`-conditioned branches/loops (`ise`, `iken`, `yinele`, e.g., `gizli yinele`) and `veri`-conditioned branches/loops (`ise`, `iken`, `yinele`) driving `emir`; no equivalence proof links the model to the compiler, and error/exit-code channels are out of scope.
+2. **Labeling and `dış` FFI trust boundary:** Input labels and external C function annotations are trusted; mislabeling an external source bypasses the check.
+3. **Not an OS sandbox:** The compiler does not replace kernel-level isolation or runtime sandboxing.
+4. **Side channels out of scope:** Timing, power, and cache side channels are not mitigated.
+5. **`onayla` is a compile-time assertion:** `onaylı` is not runtime evidence of human consent; formal types cannot measure whether consent was free and informed.
+6. **Fixed-point interpretation:** `gen2 == gen3` indicates build determinism for this source and toolchain, not absence of bugs or backdoors.
+7. **Preprint, benchmark, and audit status:** This draft has not been peer-reviewed. `Mühür-240 v1.0` consists of synthetic paired examples (`82` unique texts in `120` benign rows), does not run `.töre` itself, and includes no end-to-end LLM agent evaluation.
 
 ### Reproducibility
 
@@ -158,20 +165,22 @@ This work draws inspiration and public reference from the plain-Turkish traditio
 - Aikhenvald, A. Y. (2004). *Evidentiality*. Oxford University Press.
 - Atatürk, M. K. (1937). *Geometri*. Devlet Basımevi, Istanbul.
 - Austin, J. L. (1962). *How to Do Things with Words*. Oxford University Press.
-- Bayram, M. A., et al. (2025). *TR-MMLU: Measuring Cultural and Linguistic Sensitivity of LLMs in Turkish*. `arXiv:2501.00593`.
-- Bayram, M. A., et al. (2025). *Tokens with Meaning: Morphology-Aware Tokenization for Turkish*. `arXiv:2508.14292`.
-- Bayram, M. A. (2026). *Turkish MMLU Pro*. `arXiv:2609.15467`.
+- Bayram, M. A., et al. (2025). *Setting Standards in Turkish NLP: TR-MMLU for Large Language Model Evaluation*. `arXiv:2501.00593`.
+- Bayram, M. A., et al. (2025). *Tokens with Meaning: A Hybrid Tokenization Approach for Turkish*. `arXiv:2508.14292`.
+- Bayram, M. A. (2026). *Turkish MMLU Pro: Traceable Option Augmentation and Its Validity Limits in Turkish Multiple-Choice Evaluation*. `arXiv:2609.15467`.
 - Debenedetti, E., et al. (2025). *Defeating Prompt Injections by Design (CaMeL)*. `arXiv:2503.18813`.
 - Denning, D. E. (1976). A Lattice Model of Secure Information Flow. *Communications of the ACM*, 19(5), 236–243.
 - Greshake, K., et al. (2023). *Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*. `arXiv:2302.12173`.
-- Katar, O., et al. (2026). *Bilge: Turkish Large Language Models (TÜBİTAK BİLGEM)*. `arXiv:2612.28365`.
+- Katar, O., Yilmaz, E., Ulas, M., & Yildirim, O. (2026). *An Independent Single-Protocol Evaluation of the Bilge Turkish-First Open Models*. `arXiv:2612.28365`.
 - Oflazer, K. (1994). Two-level description of Turkish morphology. *Literary and Linguistic Computing*, 9(2), 137–148.
 - Oflazer, K., & Saraçlar, M. (Eds.). (2018). *Turkish Natural Language Processing*. Springer.
 - Quine, W. V. O. (1940). *Mathematical Logic*. Harvard University Press.
 - Sabelfeld, A., & Myers, A. C. (2003). Language-based information-flow security. *IEEE Journal on Selected Areas in Communications*, 21(1), 5–19.
+- Sankar, S., Ganguly, D., Singh, V., et al. (2026). *LEANGUARD: Lean-Verified Guardrails for Tool-Using Agents*. `arXiv:2611.02332`.
 - Searle, J. R. (1969). *Speech Acts: An Essay in the Philosophy of Language*. Cambridge University Press.
 - Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27(3), 379–423.
+- Shao, J.-J., Yang, X.-W., Han, T., Guo, L.-Z., & Yin, H. (2026). *AI Agent Governance with Formal Verification*. `arXiv:2612.19882`.
 - Slobin, D. I., & Aksu-Koç, A. A. (1982). Tense, aspect, and modality in the use of the Turkish evidential. In P. J. Hopper (Ed.), *Tense-Aspect: Between Semantics and Pragmatics*.
-- Toraman, C., et al. (2026). *TurkBench: Evaluating Turkish Language Models*. `arXiv:2601.07020`.
+- Toraman, C., et al. (2026). *TurkBench: A Benchmark for Evaluating Turkish Large Language Models*. `arXiv:2601.07020`.
 - Yunus Emre (13th–14th c.). *Divan*.
-- Prior Zenodo record: `10.5281/zenodo.24801140` (*When Deliberation Becomes Habit*, CC BY 4.0).
+- Zenodo concept DOI: `10.5281/zenodo.25870849` (prior record: `10.5281/zenodo.24801140`, *Düşünme Alışkanlığa Dönüşünce*, CC BY 4.0).
