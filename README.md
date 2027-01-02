@@ -7,7 +7,7 @@
 - Resmî site (çerezsiz, izleyicisiz): https://tore-dili.org
 - İletişim ve PGP: `iletisim@tore-dili.org` · `C141 9797 4C14 7D89 1A62 9887 3C04 9B30 9E94 B843`
 - Ana ön-baskı (Zenodo · TR/EN): [Neden Yapay Zekâ Türkçe Konuşmalı?](https://doi.org/10.5281/zenodo.25870849)
-- Önceki açık sicil: [When Deliberation Becomes Habit](https://doi.org/10.5281/zenodo.24801140) · [Kurultay Decision Gate](https://doi.org/10.5281/zenodo.25159491)
+- Önceki açık sicil: [Düşünme Alışkanlığa Dönüşünce](https://doi.org/10.5281/zenodo.24801140) · [Kurultay: Karar Kapısı](https://doi.org/10.5281/zenodo.25159491)
 
 ---
 
