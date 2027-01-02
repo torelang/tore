@@ -2,7 +2,7 @@
 
 `töre` açık temel çekirdeğinde (`.töre v0.2`), `Lean 4` sözleşme modelinde veya `Mühür-240 v1.0` ölçüm kümesinde bir güvenlik açığı ya da hata bulursan lütfen herkese açık issue açmadan önce doğrudan e-postayla bildir.
 
-- **E-posta:** `iletisim@tore-dili.org`
+- **E-posta:** `iletisim@tore-dili.org` · **Resmî giden / şifreli kutu (Proton):** `tore-dili@proton.me`
 - **PGP açık anahtar:** https://tore-dili.org/pgp.asc
 - **Parmak izi:** `C141 9797 4C14 7D89 1A62 9887 3C04 9B30 9E94 B843` (`Ed25519`, son kullanma: `29 Aralık 2028`)
 
